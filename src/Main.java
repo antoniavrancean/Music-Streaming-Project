@@ -1,6 +1,9 @@
 import clase.*;
+import database.DatabaseManager;
 import servicii.*;
 import comparator.PiesaDurataComparator;
+
+import java.sql.SQLException;
 import java.util.ArrayList;
 
 public class Main{
@@ -221,6 +224,22 @@ public class Main{
             pozitie++;
         }
         System.out.println();
+
+        // --- Integrare baza de date ---
+        DatabaseManager db = new DatabaseManager();
+        try {
+            db.connect();
+            db.afiseazaTopPiese(5);
+            db.afiseazaTopArtisti(3);
+
+            // Exemplu: inregistreaza o noua ascultare direct in DB
+            db.inregistreazaAscultare("u1", "p3");
+            db.afiseazaTopPiese(5); // Vezi schimbarea
+
+            db.disconnect();
+        } catch (SQLException e) {
+            System.out.println("Eroare DB: " + e.getMessage());
+        }
     }
 
 }
